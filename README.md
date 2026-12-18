@@ -2,7 +2,8 @@
 
 A smart, mobile-first Progressive Web App (PWA) built to simplify daily UPI and cash expense tracking using **Voice Recognition** and **Smart SMS Parsing**.
 
-🔗 **Live Demo:** [Launch App](https://github.io)
+🔗 **Live Demo:** https://github.io
+
 
 ---
 
@@ -28,4 +29,5 @@ A smart, mobile-first Progressive Web App (PWA) built to simplify daily UPI and 
 ## 👨‍💻 Author
 
 **Mukesh Sethuram**  
-- GitHub: [@mukesh2005-sys](https://github.com)
+- GitHub: https://github.com
+- 
