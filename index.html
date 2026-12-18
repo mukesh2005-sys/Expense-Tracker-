@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f172a">
+<title>AI Expense & Analytics Pro</title>
+<style>
+:root{--bg:#eef2f6;--card:#ffffff;--text:#0f172a;--sub:#64748b;--box:#f8fafc;--border:#e2e8f0;--input-bg:#ffffff;--chip-bg:#f1f5f9}
+body.dark{--bg:#0b1120;--card:#1e293b;--text:#f8fafc;--sub:#94a3b8;--box:#0f172a;--border:#334155;--input-bg:#0f172a;--chip-bg:#334155}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);margin:0;padding:12px;display:flex;justify-content:center;transition:0.2s}
+.container{background:var(--card);padding:18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,0.12);width:100%;max-width:460px}
+.header-top{display:flex;justify-content:space-between;align-items:center}
+h2{margin:0;font-size:19px;color:var(--text)}
+.theme-btn{background:var(--box);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold}
+.subtitle{font-size:11px;color:var(--sub);margin:2px 0 12px}
+.month-bar{display:flex;justify-content:space-between;align-items:center;background:var(--box);padding:8px 12px;border-radius:10px;margin-bottom:12px;border:1px solid var(--border)}
+.month-bar label{font-size:12px;font-weight:bold}
+.month-bar input[type="month"]{width:auto;padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-weight:bold;background:var(--input-bg);color:var(--text)}
+.balance-card{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14px;border-radius:12px;margin-bottom:12px}
+.bal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bal-left h3{margin:0;font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:0.85}
+.bal-left p{margin:3px 0 0;font-size:24px;font-weight:bold}
+.today-badge{background:rgba(255,255,255,0.15);padding:6px 10px;border-radius:8px;text-align:right}
+.today-badge span{display:block;font-size:10px;opacity:0.9}
+.today-badge strong{font-size:14px;color:#fca5a5}
+.wallet-split{display:flex;gap:8px;border-top:1px solid rgba(255,255,255,0.15);padding-top:8px;font-size:11px}
+.wallet-pill{flex:1;background:rgba(0,0,0,0.2);padding:5px 8px;border-radius:6px;display:flex;justify-content:space-between}
+.budget-box{background:var(--box);border:1px solid var(--border);padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:12px}
+.budget-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600}
+.budget-top button{background:var(--border);color:var(--text);border:none;padding:3px 8px;border-radius:4px;font-size:11px;cursor:pointer;font-weight:bold}
+.progress-bg{background:var(--border);height:8px;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:#16a34a;width:0%;transition:0.3s}
+.summary-row{display:flex;gap:10px;margin-bottom:12px}
+.summary-box{flex:1;padding:10px;border-radius:8px;text-align:center;background:var(--box);border:1px solid var(--border)}
+.summary-box span{display:block;font-size:11px;color:var(--sub)}
+.income-text{color:#16a34a;font-weight:bold;font-size:15px;margin-top:2px}
+.expense-text{color:#dc2626;font-weight:bold;font-size:15px;margin-top:2px}
+.ai-box{background:rgba(2,132,199,0.08);border:1px dashed #0284c7;padding:10px;border-radius:10px;margin-bottom:10px}
+.ai-title{font-size:11px;font-weight:bold;color:#0284c7;margin-bottom:6px}
+.ai-controls{display:flex;gap:6px}
+.btn-voice{background:#0284c7;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:bold;white-space:nowrap}
+.btn-voice.listening{background:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:0.6}100%{opacity:1}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{background:var(--chip-bg);border:1px solid var(--border);padding:4px 10px;border-radius:14px;font-size:11px;cursor:pointer;white-space:nowrap;color:var(--text)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+input,select{width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px;box-sizing:border-box;background:var(--input-bg);color:var(--text)}
+.full-width{grid-column:span 2}
+.rec-label{grid-column:span 2;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);cursor:pointer;user-select:none}
+.rec-label input{width:auto;margin:0}
+.btn-group{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.btn{padding:10px 6px;border:none;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer;color:#fff}
+.btn-add{background:#1d4ed8;grid-column:span 2;font-size:13px}
+.btn-rec{background:#7c3aed}
+.btn-export{background:#0f766e}
+.btn-backup{background:#475569}
+.chart-box{background:var(--box);border:1px solid var(--border);padding:10px;border-radius:10px;margin-bottom:12px}
+.chart-title{font-size:12px;font-weight:bold;margin-bottom:8px}
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--border)}
+.insight-pill{background:var(--card);border:1px solid var(--border);padding:6px 8px;border-radius:6px;font-size:11px}
+.insight-pill span{display:block;color:var(--sub);font-size:10px}
+.insight-pill strong{color:var(--text);font-size:12px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11px}
+.bar-label{width:75px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;background:var(--border);height:8px;border-radius:4px;overflow:hidden}
+.bar-val{height:100%;background:#3b82f6;border-radius:4px}
+.bar-amt{width:75px;text-align:right;font-weight:bold}
+.filter-bar{display:flex;gap:6px;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:8px}
+.filter-bar input{flex:1;padding:6px 8px;font-size:12px}
+.filter-bar select{width:auto;padding:6px;font-size:12px}
+ul{list-style:none;padding:0;margin:0;max-height:240px;overflow-y:auto}
+li{background:var(--box);padding:9px 10px;margin-bottom:7px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #ccc}
+li.inc{border-left-color:#16a34a}
+li.exp{border-left-color:#dc2626}
+.item-info strong{display:block;font-size:13px}
+.item-info small{color:var(--sub);font-size:10px}
+.badge-mode{background:var(--border);padding:1px 5px;border-radius:4px;font-weight:600;margin-left:4px}
+.item-right{display:flex;align-items:center;gap:5px}
+.edit-btn{background:#e0f2fe;color:#0284c7;border:none;padding:3px 6px;border-radius:4px;cursor:pointer;font-weight:bold;font-size:11px}
+.delete-btn{background:#fee2e2;color:#dc2626;border:none;padding:3px 6px;border-radius:4px;cursor:pointer;font-weight:bold;font-size:11px}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;transition:opacity 0.5s ease}
+#splash h1{margin:0;font-size:24px;letter-spacing:0.5px}
+#splash p{margin:8px 0 0;font-size:13px;color:#93c5fd;font-weight:600;letter-spacing:1px}
+</style>
+</head>
+
+<body>
+<div id="splash">
+  <h1>AI Expense & Analytics Pro</h1>
+  <p>Developed by Mukesh Sethuram</p>
+</div>
+<div class="container">
+<div class="header-top">
+<h2>AI Expense & Analytics Pro</h2>
+<button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+</div>
+<div class="subtitle">UPI & Cash Wallets • Smart Voice & SMS Analytics</div>
+<div class="month-bar">
+<label for="date-filter">📆 Date (Day / Month / Year):</label>
+<input type="date" id="date-filter" style="width:auto;padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-weight:bold;background:var(--input-bg);color:var(--text)" onchange="updateUI()">
+</div>
+<div class="balance-card">
+<div class="bal-top">
+<div class="bal-left"><h3>Overall Net Balance</h3><p id="net-balance">₹0</p></div>
+<div class="today-badge"><span>Selected Day P&L</span><strong id="today-expense">Profit ₹0</strong></div>
+</div>
+<div class="wallet-split">
+<div class="wallet-pill"><span>📱 UPI / Bank:</span><strong id="upi-bal">₹0</strong></div>
+<div class="wallet-pill"><span>💵 Cash:</span><strong id="cash-bal">₹0</strong></div>
+</div>
+</div>
+<div class="budget-box">
+<div class="budget-top"><span id="budget-label">Monthly Limit: ₹0 / ₹5000</span><button onclick="setBudget()">Set Limit</button></div>
+<div class="progress-bg"><div class="progress-fill" id="budget-bar"></div></div>
+</div>
+<div class="summary-row">
+<div class="summary-box"><span>Month Income</span><div class="income-text" id="total-income">+₹0</div></div>
+<div class="summary-box"><span>Month Expense</span><div class="expense-text" id="total-expense">-₹0</div></div>
+</div>
+<div class="ai-box">
+<div class="ai-title">✨ AI Entry (Paste SMS or Speak to Auto-Save)</div>
+<div class="ai-controls">
+<input type="text" id="smart-input" placeholder="Paste UPI SMS or tap Speak..." oninput="parseSmartText(this.value, false)">
+<button class="btn-voice" id="voice-btn" onclick="startVoice()">🎤 Speak</button>
+</div>
+</div>
+
+<div class="chips">
+<div class="chip" onclick="quickFill('Tea / Snacks',20,'Food','UPI')">☕ Tea ₹20</div>
+<div class="chip" onclick="quickFill('Bus Ticket',15,'Travel','Cash')">🚌 Bus ₹15</div>
+<div class="chip" onclick="quickFill('Lunch',100,'Food','UPI')">🍛 Lunch ₹100</div>
+<div class="chip" onclick="quickFill('Petrol',200,'Travel','UPI')">⛽ Petrol ₹200</div>
+<div class="chip" onclick="quickFill('Groceries',150,'Groceries','UPI')">🛒 Groceries ₹150</div>
+<div class="chip" onclick="quickFill('Mobile Recharge',299,'Bills','UPI')">📱 Recharge ₹299</div>
+</div>
+<div class="form-grid">
+<input type="text" id="desc" class="full-width" placeholder="Description" oninput="autoDetectCategory(this.value)">
+<input type="number" id="amount" placeholder="₹ Amount">
+<select id="type"><option value="expense">Expense (-)</option><option value="income">Income (+)</option></select>
+<select id="category">
+<option value="Food">🍔 Food & Dining</option>
+<option value="Groceries">🛒 Groceries & Veg</option>
+<option value="Travel">⛽ Travel & Fuel</option>
+<option value="EMI">💳 EMI</option>
+<option value="Loan">🏦 Loan</option>
+<option value="Rent">🏠 Rent</option>
+<option value="Bills">📱 Bills & Recharge</option>
+<option value="Shopping">🛍️ Shopping</option>
+<option value="Health">🏥 Health & Medical</option>
+<option value="Education">📚 Education & Courses</option>
+<option value="Entertainment">🎬 Entertainment</option>
+<option value="Family">🎁 Family & Gifts</option>
+<option value="Investment">📈 Savings / Invest</option>
+<option value="Salary/Pocket Money">💰 Salary / Income</option>
+<option value="Other">📦 Other</option>
+</select>
+<select id="mode">
+<option value="UPI">📱 UPI / Bank</option>
+<option value="Cash">💵 Cash</option>
+</select>
+<label class="rec-label"><input type="checkbox" id="is-recurring"> 🔄 Mark as Monthly Recurring Bill (Rent/WiFi/EMI)</label>
+</div>
+<div class="btn-group">
+<button class="btn btn-add" id="save-btn" onclick="addTransaction()">+ Save Entry</button>
+<button class="btn btn-rec" onclick="copyRecurring()">🔄 Copy Recurring</button>
+<button class="btn btn-export" onclick="exportCSV()">📥 Excel (CSV)</button>
+<button class="btn btn-backup" onclick="backupData()">💾 Backup Data</button>
+<button class="btn btn-backup" onclick="document.getElementById('restore-file').click()">📂 Restore Data</button>
+<button class="btn" style="background:#dc2626;grid-column:span 2" onclick="clearAllData()">🗑️ Reset / Clear All Data</button>
+<input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreData(event)">
+</div>
+<div class="chart-box" id="chart-container" style="display:none">
+<div class="chart-title">📊 Monthly Spending Insights & Breakdown</div>
+<div id="chart-bars"></div>
+</div>
+<div class="filter-bar">
+<input type="text" id="search-input" placeholder="🔍 Search history..." oninput="updateUI()">
+<select id="filter-category" onchange="updateUI()">
+<option value="All">All Categories</option>
+<option value="Food">Food</option>
+<option value="Groceries">Groceries</option>
+<option value="Travel">Travel</option>
+<option value="EMI">EMI</option>
+<option value="Loan">Loan</option>
+<option value="Rent">Rent</option>
+<option value="Bills">Bills</option>
+<option value="Shopping">Shopping</option>
+<option value="Health">Health</option>
+<option value="Education">Education</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Family">Family</option>
+<option value="Investment">Investment</option>
+<option value="Salary/Pocket Money">Income</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<ul id="transaction-list"></ul>
+</div>
+
+<script>
+let transactions = JSON.parse(localStorage.getItem('smart_transactions')) || [];
+let budgetLimit = Number(localStorage.getItem('budget_limit')) || 5000;
+let editIndex = -1;
+const now = new Date();
+const defaultMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+const todayDateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+document.getElementById('date-filter').value = todayDateStr;
+if (localStorage.getItem('dark_mode') === 'true') {
+  document.body.classList.add('dark');
+  document.getElementById('theme-btn').innerText = '☀️ Light';
+}
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  localStorage.setItem('dark_mode', isDark);
+  document.getElementById('theme-btn').innerText = isDark ? '☀️ Light' : '🌙 Dark';
+}
+function setBudget() {
+  const val = prompt('Enter Monthly Expense Limit (₹):', budgetLimit);
+  if (val && Number(val) > 0) {
+    budgetLimit = Number(val);
+    localStorage.setItem('budget_limit', budgetLimit);
+    updateUI();
+  }
+}
+function quickFill(d, a, c, m) {
+  document.getElementById('desc').value = d;
+  document.getElementById('amount').value = a;
+  document.getElementById('type').value = 'expense';
+  document.getElementById('category').value = c;
+  document.getElementById('mode').value = m || 'UPI';
+}
+function autoDetectCategory(text) {
+  const l = text.toLowerCase();
+  const catEl = document.getElementById('category');
+  const typeEl = document.getElementById('type');
+  if (l.match(/salary|income|credited|received|bonus/)) {
+    typeEl.value = 'income';
+    catEl.value = 'Salary/Pocket Money';
+    return;
+  }
+  if (l.match(/emi|installment|bajaj|tvs credit|hdfc emi/)) catEl.value = 'EMI';
+  else if (l.match(/loan|debt|interest|finance|mudra/)) catEl.value = 'Loan';
+  else if (l.match(/rent|house rent|room rent|pg|hostel|lease/)) catEl.value = 'Rent';
+  else if (l.match(/food|lunch|dinner|breakfast|tea|coffee|swiggy|zomato|hotel|biryani|snacks|dosa|idli/)) catEl.value = 'Food';
+  else if (l.match(/grocery|groceries|vegetable|milk|rice|fruit|supermarket|mart|oil|sugar/)) catEl.value = 'Groceries';
+  else if (l.match(/bus|auto|petrol|fuel|diesel|uber|ola|rapido|train|ticket|travel|metro|cab/)) catEl.value = 'Travel';
+  else if (l.match(/recharge|jio|airtel|vi|bsnl|eb|bill|wifi|electricity|water|gas/)) catEl.value = 'Bills';
+  else if (l.match(/amazon|flipkart|dress|shoe|shop|myntra|meesho|cloth/)) catEl.value = 'Shopping';
+  else if (l.match(/hospital|medical|medicine|tablet|doctor|clinic|pharmacy|health|scan/)) catEl.value = 'Health';
+  else if (l.match(/book|course|exam|fee|college|school|pen|notebook|study|tuition/)) catEl.value = 'Education';
+  else if (l.match(/movie|cinema|netflix|game|outing|park|entertainment|prime|hotstar/)) catEl.value = 'Entertainment';
+  else if (l.match(/gift|family|amma|appa|home|function|marriage/)) catEl.value = 'Family';
+  else if (l.match(/sip|mutual|gold|invest|saving|rd|fd|chit/)) catEl.value = 'Investment';
+}
+
+
+function parseSmartText(t, autoSave) {
+  if (!t.trim()) return;
+  const l = t.toLowerCase();
+  const amtMatch = t.match(/(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d{1,2})?)/i);
+  const extractedAmt = amtMatch ? amtMatch.at(1) : '';
+  if (extractedAmt) document.getElementById('amount').value = extractedAmt;
+  if (l.includes('credited') || l.includes('received') || l.includes('salary') || l.includes('income')) {
+    document.getElementById('type').value = 'income';
+    document.getElementById('category').value = 'Salary/Pocket Money';
+  } else {
+    document.getElementById('type').value = 'expense';
+    autoDetectCategory(l);
+  }
+  if (l.includes('cash')) document.getElementById('mode').value = 'Cash';
+  else document.getElementById('mode').value = 'UPI';
+  const toMatch = t.match(/(?:paid to|sent to|at|for)\s+([a-zA-Z0-9\s]+?)(?:\s+on|\s+via|\s+ref|$)/i);
+  const extractedTo = toMatch ? toMatch.at(1).trim() : '';
+  if (extractedTo.length > 1) {
+    document.getElementById('desc').value = extractedTo;
+  } else {
+    let c = t.replace(/(?:rs\.?|inr|₹|\d+|spent|paid|for|rupees|cash|upi)/gi, '').trim();
+    document.getElementById('desc').value = c ? c.charAt(0).toUpperCase() + c.slice(1) : 'UPI / Voice Entry';
+  }
+  if (autoSave && Number(extractedAmt) > 0) {
+    addTransaction();
+  }
+}
+function startVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert('Use Google Chrome for Voice!');
+  const r = new SR();
+  r.lang = 'en-IN';
+  const b = document.getElementById('voice-btn');
+  r.onstart = () => { b.classList.add('listening'); b.innerText = 'Listening...'; };
+  r.onresult = (e) => {
+    const tr = e.results.item(0).item(0).transcript;
+    document.getElementById('smart-input').value = tr;
+    parseSmartText(tr, true);
+  };
+  r.onend = () => { b.classList.remove('listening'); b.innerText = '🎤 Speak'; };
+  r.start();
+}
+
+
+
+function updateUI() {
+  const list = document.getElementById('transaction-list');
+  const f = document.getElementById('filter-category').value;
+  const search = document.getElementById('search-input').value.toLowerCase().trim();
+  const selectedDate = document.getElementById('date-filter').value || todayDateStr;
+  const selectedMonth = selectedDate.slice(0, 7);
+  list.innerHTML = '';
+  let totalIncAll = 0, totalExpAll = 0, dayInc = 0, dayExp = 0;
+  let upiBal = 0, cashBal = 0;
+  let monthInc = 0, monthExp = 0;
+  let catTotals = { Food: 0, Groceries: 0, Travel: 0, EMI: 0, Loan: 0, Rent: 0, Bills: 0, Shopping: 0, Health: 0, Education: 0, Entertainment: 0, Family: 0, Investment: 0, Other: 0 };
+  transactions.forEach((t, i) => {
+    const amt = Number(t.amount);
+    const payMode = t.mode || 'UPI';
+    if (t.type === 'income') {
+      totalIncAll += amt;
+      if (payMode === 'Cash') cashBal += amt; else upiBal += amt;
+      if (t.isoDate === selectedDate) dayInc += amt;
+    } else {
+      totalExpAll += amt;
+      if (payMode === 'Cash') cashBal -= amt; else upiBal -= amt;
+      if (t.isoDate === selectedDate) dayExp += amt;
+    }
+    const itemMonth = t.month || defaultMonth;
+    if (itemMonth === selectedMonth) {
+      if (t.type === 'income') monthInc += amt;
+      else {
+        monthExp += amt;
+        if (catTotals[t.category] !== undefined) catTotals[t.category] += amt;
+        else catTotals.Other += amt;
+      }
+            const matchesDate = (!t.isoDate || t.isoDate === selectedDate);
+      const matchesCat = (f === 'All' || t.category === f);
+      const matchesSearch = (!search || t.desc.toLowerCase().includes(search) || t.category.toLowerCase().includes(search));
+      if (matchesDate && matchesCat && matchesSearch) {
+        const li = document.createElement('li');
+        li.className = t.type === 'income' ? 'inc' : 'exp';
+        const recIcon = t.recurring ? ' 🔄' : '';
+        li.innerHTML = `<div class="item-info"><strong>${t.desc}${recIcon}</strong><small>${t.category} • ${t.date}<span class="badge-mode">${payMode}</span></small></div><div class="item-right"><span class="${t.type === 'income' ? 'income-text' : 'expense-text'}" style="font-size:13px">${t.type === 'income' ? '+' : '-'}₹${t.amount}</span><button class="edit-btn" onclick="editTransaction(${i})">✏️</button><button class="delete-btn" onclick="deleteTransaction(${i})">X</button></div>`;
+        list.appendChild(li);
+      }
+    }
+  });
+  if (list.innerHTML === '') {
+    list.innerHTML = '<li style="justify-content:center;color:var(--sub);border:none">No entries for this date</li>';
+  }
+  const net = totalIncAll - totalExpAll;
+  document.getElementById('net-balance').innerText = (net < 0 ? '-₹' : '₹') + Math.abs(net);
+  const dayNet = dayInc - dayExp;
+  const dayBadge = document.getElementById('today-expense');
+  dayBadge.innerText = (dayNet >= 0 ? 'Profit +₹' : 'Loss -₹') + Math.abs(dayNet);
+  dayBadge.style.color = dayNet >= 0 ? '#86efac' : '#fca5a5';
+  document.getElementById('upi-bal').innerText = (upiBal < 0 ? '-₹' : '₹') + Math.abs(upiBal);
+  document.getElementById('cash-bal').innerText = (cashBal < 0 ? '-₹' : '₹') + Math.abs(cashBal);
+  document.getElementById('total-income').innerText = '+₹' + monthInc;
+  document.getElementById('total-expense').innerText = '-₹' + monthExp;
+  const pct = Math.min((monthExp / budgetLimit) * 100, 100);
+  const bar = document.getElementById('budget-bar');
+  bar.style.width = pct + '%';
+  bar.style.background = pct >= 100 ? '#dc2626' : (pct >= 80 ? '#f59e0b' : '#16a34a');
+  document.getElementById('budget-label').innerText = `Month (${selectedMonth}) Limit: ₹${monthExp} / ₹${budgetLimit}` + (pct >= 100 ? ' (Exceeded!)' : '');
+  const chartBox = document.getElementById('chart-container'), chartBars = document.getElementById('chart-bars');
+  if (monthExp > 0) {
+    chartBox.style.display = 'block';
+    const daysPassed = (selectedMonth === defaultMonth) ? Math.max(now.getDate(), 1) : 30;
+    const dailyAvg = Math.round(monthExp / daysPassed);
+    const savingsPct = monthInc > 0 ? Math.max(0, Math.round(((monthInc - monthExp) / monthInc) * 100)) : 0;
+    let topCat = 'None', topVal = 0;
+    Object.keys(catTotals).forEach(k => {
+      if (catTotals[k] > topVal) { topVal = catTotals[k]; topCat = k; }
+    });
+    const catColors = { Food: '#f97316', Groceries: '#22c55e', Travel: '#3b82f6', EMI: '#dc2626', Loan: '#b91c1c', Rent: '#7c3aed', Bills: '#8b5cf6', Shopping: '#ec4899', Health: '#ef4444', Education: '#06b6d4', Entertainment: '#eab308', Family: '#14b8a6', Investment: '#10b981', Other: '#64748b' };
+    chartBars.innerHTML = `<div class="insight-grid"><div class="insight-pill"><span>📅 Daily Avg Spend</span><strong>₹${dailyAvg} / day</strong></div><div class="insight-pill"><span>🔥 Highest Spend</span><strong>${topCat} (₹${topVal})</strong></div><div class="insight-pill"><span>💰 Savings Rate</span><strong style="color:#16a34a">${savingsPct}% Saved</strong></div><div class="insight-pill"><span>📉 Budget Left</span><strong>₹${Math.max(0, budgetLimit - monthExp)}</strong></div></div>`;
+    Object.keys(catTotals).forEach(k => {
+      if (catTotals[k] > 0) {
+        const w = Math.round((catTotals[k] / monthExp) * 100);
+        const col = catColors[k] || '#3b82f6';
+        chartBars.innerHTML += `<div class="bar-row"><span class="bar-label">${k}</span><div class="bar-track"><div class="bar-val" style="width:${w}%;background:${col}"></div></div><span class="bar-amt">₹${catTotals[k]} (${w}%)</span></div>`;
+      }
+    });
+  } else {
+    chartBox.style.display = 'none';
+  }
+  localStorage.setItem('smart_transactions', JSON.stringify(transactions));
+}
+
+
+function addTransaction() {
+  const d = document.getElementById('desc').value.trim();
+  const a = Number(document.getElementById('amount').value);
+  const ty = document.getElementById('type').value;
+  const c = document.getElementById('category').value;
+  const m = document.getElementById('mode').value;
+  const rec = document.getElementById('is-recurring').checked;
+  if (!d || a <= 0) return alert('Enter valid description and amount!');
+  const entryDate = document.getElementById('date-filter').value || todayDateStr;
+  const selectedMonth = entryDate.slice(0, 7);
+  if (editIndex > -1) {
+    transactions[editIndex].desc = d;
+    transactions[editIndex].amount = a;
+    transactions[editIndex].type = ty;
+    transactions[editIndex].category = c;
+    transactions[editIndex].mode = m;
+    transactions[editIndex].recurring = rec;
+    editIndex = -1;
+    document.getElementById('save-btn').innerText = '+ Save Entry';
+    document.getElementById('save-btn').style.background = '#1d4ed8';
+  } else {
+    const dt = new Date(entryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' });
+    transactions.unshift({ desc: d, amount: a, type: ty, category: c, mode: m, recurring: rec, date: dt, month: selectedMonth, isoDate: entryDate });
+  }
+  document.getElementById('smart-input').value = '';
+  document.getElementById('desc').value = '';
+  document.getElementById('amount').value = '';
+  document.getElementById('is-recurring').checked = false;
+  updateUI();
+}
+function editTransaction(i) {
+  const t = transactions[i];
+  document.getElementById('desc').value = t.desc;
+  document.getElementById('amount').value = t.amount;
+  document.getElementById('type').value = t.type;
+  document.getElementById('category').value = t.category;
+  document.getElementById('mode').value = t.mode || 'UPI';
+  document.getElementById('is-recurring').checked = Boolean(t.recurring);
+  editIndex = i;
+  const btn = document.getElementById('save-btn');
+  btn.innerText = '✔ Update Entry';
+  btn.style.background = '#d97706';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function copyRecurring() {
+  const entryDate = document.getElementById('date-filter').value || todayDateStr;
+  const selectedMonth = entryDate.slice(0, 7);
+  const recItems = transactions.filter(t => t.recurring && (t.month || defaultMonth) !== selectedMonth);
+  if (!recItems.length) return alert('No recurring bills found from other months!');
+  const uniqueRec = [];
+  const seen = new Set();
+  recItems.forEach(item => {
+    const key = item.desc + '_' + item.amount;
+    if (!seen.has(key)) {
+      seen.add(key);
+      uniqueRec.push(item);
+    }
+  });
+  if (confirm(`Copy ${uniqueRec.length} recurring bill(s) to ${selectedMonth}?`)) {
+    const dt = new Date(entryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' });
+    uniqueRec.forEach(item => {
+      transactions.unshift({ ...item, date: dt, month: selectedMonth, isoDate: entryDate });
+    });
+    updateUI();
+  }
+}
+function deleteTransaction(i) {
+  if (confirm('Delete this entry?')) {
+    transactions.splice(i, 1);
+    updateUI();
+  }
+}
+function exportCSV() {
+  const entryDate = document.getElementById('date-filter').value || todayDateStr;
+  const selectedMonth = entryDate.slice(0, 7);
+  const filtered = transactions.filter(t => (t.month || defaultMonth) === selectedMonth);
+  if (!filtered.length) return alert('No data for this month!');
+  let csv = "data:text/csv;charset=utf-8,Date,Month,Description,Category,Mode,Type,Amount\n";
+  filtered.forEach(t => {
+    csv += `"${t.isoDate}","${t.month || defaultMonth}","${t.desc}",${t.category},${t.mode || 'UPI'},${t.type},${t.amount}\n`;
+  });
+  const l = document.createElement("a");
+  l.setAttribute("href", encodeURI(csv));
+  l.setAttribute("download", `AI_Expense_${selectedMonth}.csv`);
+  document.body.appendChild(l);
+  l.click();
+  document.body.removeChild(l);
+}
+function backupData() {
+  if (!transactions.length) return alert('No data to backup!');
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ transactions, budgetLimit }));
+  const a = document.createElement('a');
+  a.setAttribute("href", dataStr);
+  a.setAttribute("download", `AI_Expense_Backup_${todayDateStr}.json`);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+function restoreData(event) {
+  const file = event.target.files.item(0);
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed.transactions && Array.isArray(parsed.transactions)) {
+        transactions = parsed.transactions;
+        if (parsed.budgetLimit) budgetLimit = parsed.budgetLimit;
+        localStorage.setItem('budget_limit', budgetLimit);
+        updateUI();
+        alert('Data restored successfully!');
+      } else {
+        alert('Invalid backup file!');
+      }
+    } catch (err) {
+      alert('Error reading backup file!');
+    }
+  };
+  reader.readAsText(file);
+}
+function clearAllData() {
+  if (confirm('Are you sure? This will delete ALL data and reset Net Balance to ₹0!')) {
+    transactions = [];
+    localStorage.removeItem('smart_transactions');
+    updateUI();
+  }
+}
+if ('serviceWorker' in navigator) {
+  const swCode = `const CACHE = 'ai-expense-v4'; self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])))); self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));`;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+}
+updateUI();
+setTimeout(() => { const s = document.getElementById('splash'); if (s) { s.style.opacity = '0'; setTimeout(() => s.remove(), 500); } }, 2000);
+</script>
+</body>
+</html>
