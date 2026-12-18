@@ -526,6 +526,24 @@ if ('serviceWorker' in navigator) {
 }
 updateUI();
 setTimeout(() => { const s = document.getElementById('splash'); if (s) { s.style.opacity = '0'; setTimeout(() => s.remove(), 500); } }, 2000);
+(function() {
+  const c = document.createElement('canvas');
+  c.width = 192; c.height = 192;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#1d4ed8';
+  ctx.fillRect(0, 0, 192, 192);
+  ctx.font = '110px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('💰', 96, 104);
+  const pngUrl = c.toDataURL('image/png');
+  ['icon', 'apple-touch-icon'].forEach(rel => {
+    const link = document.createElement('link');
+    link.rel = rel;
+    link.href = pngUrl;
+    document.head.appendChild(link);
+  });
+})();
 </script>
 </body>
 </html>
