@@ -4,9 +4,9 @@
   "display": "standalone",
   "name": "AI Expense and Analytics pro",
   "orientation": "any",
-  "scope": "/",
+  "scope": "./",
   "short_name": "AI Expense pro",
-  "start_url": "/",
+  "start_url": "./",
   "theme_color": "#0f172a",
   "icons": [
     {
