@@ -1,0 +1,26 @@
+{
+  "background_color": "#0f172a",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "AI Expense and Analytics pro",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "AI Expense pro",
+  "start_url": "/",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,&lt;svg xmlns=\"http://w3.org viewBox=\"0 0 100 100\"&gt;&lt;rect width=\"100\" height=\"100\" rx=\"22\" fill=\"%231d4ed8\"/&gt;&lt;text y=\".9em\" x=\"12\" font-size=\"70\"&gt;💰&lt;/text&gt;&lt;/svg&gt;",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ],
+  "id": "ai-expense-pro",
+  "description": "AI Expense &amp; Analytics Pro is a smart personal finance web app designed to track daily income and expenses effortlessly using voice recognition, SMS parsing, and dual-wallet tracking (UPI/Bank and Cash)."
+}
